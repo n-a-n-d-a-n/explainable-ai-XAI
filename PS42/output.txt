@@ -1,0 +1,4 @@
+Initial
+Tilt 22 degrees | estimated 4.9240 kWh
+Best found
+Tilt 32 degrees | estimated 5.0000 kWh
