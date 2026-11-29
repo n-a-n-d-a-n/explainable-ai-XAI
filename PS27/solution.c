@@ -1,0 +1,68 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <string.h>
+#define D 5
+#define LEVELS 5
+
+// Fixed seed keeps the console example reproducible.
+unsigned seed=17;
+double unit(void) {
+    seed=1664525u*seed+1013904223u;
+    return (seed>>8)/16777216.0;
+}
+int pick(int n) {return (int)(unit()*n);}
+
+double score(const int a[],int show) {
+
+    int ready[]={0,1,0},end=0;
+    for(int j=0;j<D;j++){int k=a[j],t=0;
+        for(int op=0;op<3;op++){int m=(k+op)%3,d=1+(k*2+op)%5;
+            if(t<ready[m])t=ready[m];
+            if(show)printf("Product %d machine %d [%d,%d)\n",k,m,t,t+d);
+            t+=d;ready[m]=t;if(t>end)end=t;}}
+    if(show)printf("Makespan %d\n",end);return end;
+}
+
+#define POP 16
+void evolve(int generations) {
+    int pop[POP][D],next[POP][D],best[D]; double record=1e100;
+    for(int a=0;a<POP;a++) {
+        for(int j=0;j<D;j++) pop[a][j]=j;
+        for(int j=D-1;j>0;j--){int k=pick(j+1),v=pop[a][j];
+            pop[a][j]=pop[a][k];pop[a][k]=v;}
+    }
+    puts("Initial"); score(pop[0],1);
+    for(int iter=0;iter<=generations;iter++) {
+        double loss[POP];
+        for(int a=0;a<POP;a++) {
+            loss[a]=score(pop[a],0);
+            if(loss[a]<record) {record=loss[a];memcpy(best,pop[a],sizeof best);}
+        }
+        
+        memcpy(next[0],best,sizeof best); // Keep the best individual.
+        for(int a=1;a<POP;a++) {
+            int p=pick(POP),q=pick(POP),r=pick(POP),s=pick(POP);
+            if(loss[q]<loss[p])p=q;
+            if(loss[s]<loss[r])r=s;
+            // Order crossover: retain a segment and fill gaps in parent order.
+            int lo=pick(D),hi=pick(D),used[D]={0};
+            if(lo>hi){int tmp=lo;lo=hi;hi=tmp;}
+            for(int j=lo;j<=hi;j++){next[a][j]=pop[p][j];used[pop[p][j]]=1;}
+            int out=(hi+1)%D;
+            for(int j=0;j<D;j++){
+                int z=pop[r][(hi+1+j)%D];
+                if(!used[z]){next[a][out]=z;out=(out+1)%D;}
+            }
+            if(unit()<.25){int j=pick(D),k=pick(D),z=next[a][j];
+                next[a][j]=next[a][k];next[a][k]=z;}
+        }
+        memcpy(pop,next,sizeof pop);
+    }
+    puts("Best found");score(best,1);
+}
+
+int main(void) {
+    int rounds;if(scanf("%d",&rounds)!=1 || rounds<1 || rounds>500)return 1;
+    evolve(rounds);return 0;
+}
