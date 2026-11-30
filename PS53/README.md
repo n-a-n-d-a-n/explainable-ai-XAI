@@ -25,5 +25,17 @@ Include battery capacity constraints.
 Implement pheromone-based route selection.
 Apply pheromone updating.
 Identify an energy-efficient feasible route.
-Use these input and modeling conventions: Each unit of distance uses one unit of battery. The vehicle starts full (capacity 9) and recharges at nodes 2 and 4. Only affordable links can be selected. Enter the number of ant-colony iterations (1–500).
+Use these input and modeling conventions: First line: iterations (1–500), optionally followed on that same line by the word custom. A count alone runs the reference dataset. In custom mode enter the following data on subsequent lines. Square undirected cost matrix in row order. Use 0 for absent links and the diagonal. Source/reservoir is 0. For path searches the goal is the last node. Matrix size is 7 × 7. Finish with battery capacity and seven flags (1 for a charging station).
 Use standard libraries only. Include a small sample input and the exact expected console output for that input.
+
+## Running your own case
+
+First line: iterations (1–500), optionally followed on that same line by the word custom. A count alone runs the reference dataset. In custom mode enter the following data on subsequent lines. Square undirected cost matrix in row order. Use 0 for absent links and the diagonal. Source/reservoir is 0. For path searches the goal is the last node. Matrix size is 7 × 7. Finish with battery capacity and seven flags (1 for a charging station).
+
+Changing the iteration budget can give the same best solution after convergence. Change the scenario data to test a different instance. A fixed random seed makes identical inputs reproducible.
+
+[Sample input](input.txt) · [Sample output](output.txt) · [Alternate input](input-alternate.txt) · [Alternate output](output-alternate.txt)
+
+## Reference dataset
+
+Each unit of distance uses one unit of battery. The vehicle starts full (capacity 9) and recharges at nodes 2 and 4. Only affordable links can be selected.
