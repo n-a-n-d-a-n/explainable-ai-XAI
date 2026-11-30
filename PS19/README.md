@@ -23,3 +23,9 @@ Maintain the precedence order of operations.
 Generate a valid schedule.
 Use these input and modeling conventions: Enter number of operations and horizon, followed by job ID, machine ID and positive duration per operation. List operations in job precedence order. Units are whole time slots.
 Use standard libraries only. Include a small sample input and the exact expected console output for that input.
+
+## Running your own case
+
+Enter number of operations and horizon, followed by job ID, machine ID and positive duration per operation. List operations in job precedence order. Units are whole time slots.
+
+[Sample input](input.txt) · [Sample output](output.txt) · [Alternate input](input-alternate.txt) · [Alternate output](output-alternate.txt)
