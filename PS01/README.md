@@ -18,3 +18,9 @@ Show OPEN and CLOSED after every iteration.
 Print the final route and travel time as well as the search trace.
 Use these input and modeling conventions: Enter n m start goal (IDs 0 to n−1), then n coordinate pairs, then m undirected edges as u v positive_cost. OPEN entries show selection priority. Equal scores favor smaller IDs.
 Use standard libraries only. Include a small sample input and the exact expected console output for that input.
+
+## Running your own case
+
+Enter n m start goal (IDs 0 to n−1), then n coordinate pairs, then m undirected edges as u v positive_cost. OPEN entries show selection priority. Equal scores favor smaller IDs.
+
+[Sample input](input.txt) · [Sample output](output.txt) · [Alternate input](input-alternate.txt) · [Alternate output](output-alternate.txt)
