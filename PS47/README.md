@@ -30,5 +30,17 @@ Implement ant tour construction.
 Apply pheromone evaporation and pheromone deposition.
 Identify the shortest delivery route.
 Plot the improvement in route distance over iterations.
-Use these input and modeling conventions: Warehouse 0 and ten customers use a complete symmetric distance matrix built from the coordinates. Enter the number of ant-colony iterations (1–500).
+Use these input and modeling conventions: First line: iterations (1–500), optionally followed on that same line by the word custom. A count alone runs the reference dataset. In custom mode enter the following data on subsequent lines. Enter depot/hotel coordinates first, then each customer/attraction as an integer (x,y) pair. Distinct sites required.
 Use standard libraries only. Include a small sample input and the exact expected console output for that input.
+
+## Running your own case
+
+First line: iterations (1–500), optionally followed on that same line by the word custom. A count alone runs the reference dataset. In custom mode enter the following data on subsequent lines. Enter depot/hotel coordinates first, then each customer/attraction as an integer (x,y) pair. Distinct sites required.
+
+Changing the iteration budget can give the same best solution after convergence. Change the scenario data to test a different instance. A fixed random seed makes identical inputs reproducible.
+
+[Sample input](input.txt) · [Sample output](output.txt) · [Alternate input](input-alternate.txt) · [Alternate output](output-alternate.txt)
+
+## Reference dataset
+
+Warehouse 0 and ten customers use a complete symmetric distance matrix built from the coordinates.
