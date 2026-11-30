@@ -17,3 +17,9 @@ Stop on a win or a full-board draw.
 Let a human play X and use minimax for O. Reject moves in full columns.
 Use these input and modeling conventions: Play X against minimax O. Enter columns 1–4. Pieces fall under gravity. Invalid or occupied choices can be retried. Equal AI scores favor the first legal move.
 Use standard libraries only. Include a small sample input and the exact expected console output for that input.
+
+## Running your own case
+
+Play X against minimax O. Enter columns 1–4. Pieces fall under gravity. Invalid or occupied choices can be retried. Equal AI scores favor the first legal move.
+
+[Sample input](input.txt) · [Sample output](output.txt) · [Alternate input](input-alternate.txt) · [Alternate output](output-alternate.txt)
