@@ -23,3 +23,9 @@ Use AI/A/1, CN/B/1, DBMS/A/2, OS/C/2 and ML/B/3 as course/faculty/group records.
 Prevent room, faculty and group double-booking.
 Use these input and modeling conventions: Enter number of available slots and rooms (4 3 for the sheet). The five course, faculty and group records are preloaded. Search assigns each course a slot-room pair.
 Use standard libraries only. Include a small sample input and the exact expected console output for that input.
+
+## Running your own case
+
+Enter number of available slots and rooms (4 3 for the sheet). The five course, faculty and group records are preloaded. Search assigns each course a slot-room pair.
+
+[Sample input](input.txt) · [Sample output](output.txt) · [Alternate input](input-alternate.txt) · [Alternate output](output-alternate.txt)
