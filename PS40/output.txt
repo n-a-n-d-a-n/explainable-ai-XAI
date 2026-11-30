@@ -6,6 +6,7 @@ Product 3 machine 1
 Product 4 machine 0
 Product 5 machine 1
 Cost 53 makespan 15 overtime 3
+Machine capacity exceeded: infeasible candidate
 Best found
 Product 0 machine 0
 Product 1 machine 0
