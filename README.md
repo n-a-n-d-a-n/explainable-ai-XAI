@@ -8,6 +8,18 @@ gcc -std=c11 solution.c -lm -o lab && ./lab < input.txt
 g++ -std=c++17 solution.cpp -o lab && ./lab < input.txt
 ```
 
+## Practice with different inputs
+
+Each folder includes two worked cases. Edit a copy of `input.txt` to try your own problem instance. Compare the reported route, assignment or objective with the changed data. Multiple inputs can legitimately produce the same best solution.
+
+For GA, PSO and ACO exercises from PS23 to PS58 (except PS42), the sample begins with `20 custom`. The first number sets the iteration budget. The following lines define the actual instance, such as costs, traffic volumes, demands or pixel intensities. Each question README specifies their order. A plain iteration count still selects the built-in reference instance.
+
+**PS42 uses a different input.** Enter the sun's zenith angle, such as `22`, to optimize tilt for that sunlight condition. Enter `40 0 30 8 40` to use a 40° zenith, a 0–30° panel range, 8 kWh peak energy and 40 PSO iterations. The panel then stops at 30°, producing approximately 7.8785 kWh.
+
+Run `python verify.py PS42` for one exercise or `python verify.py` for the entire repository. The checker requires Python 3, GCC and G++. It builds both versions in a temporary directory and checks the published outputs.
+
+## Problem index
+
 - [PS01 — Ambulance dispatch](PS01/)
 - [PS02 — Connect-3](PS02/)
 - [PS03 — Campus evacuation](PS03/)
