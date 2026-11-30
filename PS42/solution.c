@@ -2,58 +2,56 @@
 #include <stdlib.h>
 #include <math.h>
 #include <string.h>
-#define D 1
-#define LEVELS 91
 
-// Fixed seed keeps the console example reproducible.
-unsigned seed=17;
-double unit(void) {
-    seed=1664525u*seed+1013904223u;
-    return (seed>>8)/16777216.0;
-}
-int pick(int n) {return (int)(unit()*n);}
-
-double score(const int a[],int show) {
-
-    double energy=5*cos((a[0]-32)*3.141592653589793/180);
-    if(show)printf("Tilt %d degrees | estimated %.4f kWh\n",a[0],energy);
-    return 5-energy;
+// Physical model: for aligned azimuth, the incidence angle is tilt minus solar zenith.
+double energy(double tilt,double zenith,double peak) {
+    const double radians=3.141592653589793/180.0;
+    return peak*cos((tilt-zenith)*radians);
 }
 
-#define POP 16
-void evolve(int iterations) {
-    double x[POP][D],v[POP][D],personal[POP][D],global[D];
-    double best[POP],record=1e100;
-    for(int a=0;a<POP;a++) {
-        best[a]=1e100;
-        for(int j=0;j<D;j++) {
-            x[a][j]=unit()*(LEVELS-1);
-            v[a][j]=unit()-.5;
-        }
-    }
-    int gene[D];
-    for(int iter=0;iter<=iterations;iter++) {
-        for(int a=0;a<POP;a++) {
-            for(int j=0;j<D;j++) gene[j]=(int)floor(x[a][j]+.5);
-            if(!a && !iter){puts("Initial");score(gene,1);}
-            double loss=score(gene,0);
-            if(loss<best[a]) {
-                best[a]=loss;memcpy(personal[a],x[a],sizeof global);
-            }
-            if(loss<record) {record=loss;memcpy(global,x[a],sizeof global);}
-        }
-        
-        for(int a=0;a<POP;a++) for(int j=0;j<D;j++) {
-            v[a][j]=.65*v[a][j]+1.5*unit()*(personal[a][j]-x[a][j])
-                                 +1.5*unit()*(global[j]-x[a][j]);
-            x[a][j]=fmax(0,fmin(LEVELS-1,x[a][j]+v[a][j]));
-        }
-    }
-    for(int j=0;j<D;j++)gene[j]=(int)floor(global[j]+.5);
-    puts("Best found");score(gene,1);
+// Repeatable swarm initialization and attraction coefficients.
+unsigned state=17;
+double uniform(void) {
+    state=1664525u*state+1013904223u;
+    return (state>>8)/16777216.0;
 }
 
 int main(void) {
-    int rounds;if(scanf("%d",&rounds)!=1 || rounds<1 || rounds>500)return 1;
-    evolve(rounds);return 0;
+    // Input: zenith alone, or zenith, min tilt, max tilt, peak kWh, iterations.
+    double zenith,low=0,high=90,peak=5;
+    int iterations=40;
+    char line[180],extra;
+    if(!fgets(line,sizeof line,stdin))return 1;
+    int count=sscanf(line,"%lf %lf %lf %lf %d %c",&zenith,&low,&high,&peak,&iterations,&extra);
+    if(count==1 && sscanf(line,"%lf %c",&zenith,&extra)!=1)count=0;
+    if((count!=1 && count!=5) || !isfinite(zenith) || !isfinite(low) ||
+       !isfinite(high) || !isfinite(peak) || zenith<0 || zenith>90 || low<0 ||
+       low>high || high>90 || peak<=0 || iterations<1 || iterations>500) {
+        puts("Enter zenith or: zenith minTilt maxTilt peakKWh iterations");
+        return 1;
+    }
+
+    // Place particles across the allowed interval, including its endpoints.
+    enum { particles=20 };
+    double tilt[particles],velocity[particles],personal[particles],best=low;
+    for(int p=0;p<particles;p++) {
+        tilt[p]=low+(high-low)*p/(particles-1);
+        velocity[p]=(uniform()-.5)*(high-low)*.1;
+        personal[p]=tilt[p];
+        if(energy(tilt[p],zenith,peak)>energy(best,zenith,peak))best=tilt[p];
+    }
+    printf("Initial best: %.2f degrees | %.4f kWh\n",best,energy(best,zenith,peak));
+
+    // Move toward personal and swarm bests; clamp panel tilt to its mechanical limits.
+    for(int t=0;t<iterations;t++) {
+        for(int p=0;p<particles;p++) {
+            velocity[p]=.65*velocity[p]+1.5*uniform()*(personal[p]-tilt[p])
+                                       +1.5*uniform()*(best-tilt[p]);
+            tilt[p]=fmax(low,fmin(high,tilt[p]+velocity[p]));
+            if(energy(tilt[p],zenith,peak)>energy(personal[p],zenith,peak))personal[p]=tilt[p];
+            if(energy(personal[p],zenith,peak)>energy(best,zenith,peak))best=personal[p];
+        }
+    }
+    printf("Optimized tilt: %.2f degrees | %.4f kWh\n",best,energy(best,zenith,peak));
+    return 0;
 }

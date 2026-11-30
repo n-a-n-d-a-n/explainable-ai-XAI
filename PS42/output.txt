@@ -1,4 +1,2 @@
-Initial
-Tilt 22 degrees | estimated 4.9240 kWh
-Best found
-Tilt 32 degrees | estimated 5.0000 kWh
+Initial best: 18.95 degrees | 4.9992 kWh
+Optimized tilt: 20.00 degrees | 5.0000 kWh
