@@ -20,6 +20,7 @@ Task 17 -> VM 7
 Task 18 -> VM 2
 Task 19 -> VM 2
 Active 9 | CPU 46.3% RAM 46.3% (active pool) | imbalance 552 | overload 14
+Capacity exceeded: infeasible candidate
 Best found
 Task 0 -> VM 4
 Task 1 -> VM 0
