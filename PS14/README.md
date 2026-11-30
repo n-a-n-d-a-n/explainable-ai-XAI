@@ -16,3 +16,9 @@ Use three days with four slots per day.
 Prevent simultaneous exams for subjects with common students.
 Use these input and modeling conventions: Enter the number of shared-student subject pairs, followed by their zero-based IDs in the subject order given in the question.
 Use standard libraries only. Include a small sample input and the exact expected console output for that input.
+
+## Running your own case
+
+Enter the number of shared-student subject pairs, followed by their zero-based IDs in the subject order given in the question.
+
+[Sample input](input.txt) · [Sample output](output.txt) · [Alternate input](input-alternate.txt) · [Alternate output](output-alternate.txt)
