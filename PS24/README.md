@@ -23,5 +23,17 @@ Define a fitness function based on employee-task compatibility.
 Apply selection, crossover and mutation.
 Ensure that every task is assigned to exactly one employee.
 Identify the assignment with maximum productivity.
-Use these input and modeling conventions: Each employee gets a distinct task. Compatibility = 10 minus the absolute difference between employee skill and task requirement. Maximize the sum. Enter the number of generations (1–500).
+Use these input and modeling conventions: First line: iterations (1–500), optionally followed on that same line by the word custom. A count alone runs the reference dataset. In custom mode enter the following data on subsequent lines. Eight employee skills followed by eight task requirements (1–10).
 Use standard libraries only. Include a small sample input and the exact expected console output for that input.
+
+## Running your own case
+
+First line: iterations (1–500), optionally followed on that same line by the word custom. A count alone runs the reference dataset. In custom mode enter the following data on subsequent lines. Eight employee skills followed by eight task requirements (1–10).
+
+Changing the iteration budget can give the same best solution after convergence. Change the scenario data to test a different instance. A fixed random seed makes identical inputs reproducible.
+
+[Sample input](input.txt) · [Sample output](output.txt) · [Alternate input](input-alternate.txt) · [Alternate output](output-alternate.txt)
+
+## Reference dataset
+
+Each employee gets a distinct task. Compatibility = 10 minus the absolute difference between employee skill and task requirement. Maximize the sum.
