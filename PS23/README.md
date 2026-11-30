@@ -26,5 +26,17 @@ Implement selection, crossover and mutation.
 Use an appropriate permutation-based crossover operator.
 Display the best route and minimum distance.
 Plot the improvement in fitness over generations.
-Use these input and modeling conventions: Locations 1–10 and depot 0 use the editable coordinates. Euclidean distances are rounded to whole units. Fitness is 1/(1+distance). Enter the number of generations (1–500).
+Use these input and modeling conventions: First line: iterations (1–500), optionally followed on that same line by the word custom. A count alone runs the reference dataset. In custom mode enter the following data on subsequent lines. Eleven (x,y) pairs, depot first, then ten customers.
 Use standard libraries only. Include a small sample input and the exact expected console output for that input.
+
+## Running your own case
+
+First line: iterations (1–500), optionally followed on that same line by the word custom. A count alone runs the reference dataset. In custom mode enter the following data on subsequent lines. Eleven (x,y) pairs, depot first, then ten customers.
+
+Changing the iteration budget can give the same best solution after convergence. Change the scenario data to test a different instance. A fixed random seed makes identical inputs reproducible.
+
+[Sample input](input.txt) · [Sample output](output.txt) · [Alternate input](input-alternate.txt) · [Alternate output](output-alternate.txt)
+
+## Reference dataset
+
+Locations 1–10 and depot 0 use the editable coordinates. Euclidean distances are rounded to whole units. Fitness is 1/(1+distance).
