@@ -24,3 +24,9 @@ Ensure that no classroom is allocated to more than one course simultaneously.
 Generate a valid classroom allocation.
 Use these input and modeling conventions: Enter course count, room count, course sizes and room capacities. All courses run simultaneously. Six courses require at least six distinct rooms.
 Use standard libraries only. Include a small sample input and the exact expected console output for that input.
+
+## Running your own case
+
+Enter course count, room count, course sizes and room capacities. All courses run simultaneously. Six courses require at least six distinct rooms.
+
+[Sample input](input.txt) · [Sample output](output.txt) · [Alternate input](input-alternate.txt) · [Alternate output](output-alternate.txt)
