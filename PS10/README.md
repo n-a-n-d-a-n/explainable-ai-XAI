@@ -15,3 +15,9 @@ Use goal stack planning to prepare a house for a resident.
 Turn on the lights and the AC, unlock the main door and open the curtains.
 Use these input and modeling conventions: The four independent flags are lights on, AC on, door unlocked and curtains open. Enter a bit mask of milestones already achieved (0 means none). Bit 0 is the first listed milestone.
 Use standard libraries only. Include a small sample input and the exact expected console output for that input.
+
+## Running your own case
+
+The four independent flags are lights on, AC on, door unlocked and curtains open. Enter a bit mask of milestones already achieved (0 means none). Bit 0 is the first listed milestone.
+
+[Sample input](input.txt) · [Sample output](output.txt) · [Alternate input](input-alternate.txt) · [Alternate output](output-alternate.txt)
