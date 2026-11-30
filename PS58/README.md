@@ -24,5 +24,17 @@ Define a fitness function based on examination conflicts.
 Penalize simultaneous examinations for subjects having common students.
 Apply pheromone updating.
 Generate a timetable with minimum conflicts.
-Use these input and modeling conventions: Assign six subjects to three slots. Shared students create conflicts for adjacent subject IDs and IDs two apart. Penalize each clash once. Enter the number of ant-colony iterations (1–500).
+Use these input and modeling conventions: First line: iterations (1–500), optionally followed on that same line by the word custom. A count alone runs the reference dataset. In custom mode enter the following data on subsequent lines. Upper triangle of the conflict matrix in row order, omitting the diagonal. 1 = shared students, 0 = no conflict.
 Use standard libraries only. Include a small sample input and the exact expected console output for that input.
+
+## Running your own case
+
+First line: iterations (1–500), optionally followed on that same line by the word custom. A count alone runs the reference dataset. In custom mode enter the following data on subsequent lines. Upper triangle of the conflict matrix in row order, omitting the diagonal. 1 = shared students, 0 = no conflict.
+
+Changing the iteration budget can give the same best solution after convergence. Change the scenario data to test a different instance. A fixed random seed makes identical inputs reproducible.
+
+[Sample input](input.txt) · [Sample output](output.txt) · [Alternate input](input-alternate.txt) · [Alternate output](output-alternate.txt)
+
+## Reference dataset
+
+Assign six subjects to three slots. Shared students create conflicts for adjacent subject IDs and IDs two apart. Penalize each clash once.
