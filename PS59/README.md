@@ -19,3 +19,9 @@ Use 0 for free and 1 for blocked.
 Allow only up, down, left and right.
 Use these input and modeling conventions: Enter six rows of six symbols. Use exactly one S and G, 0 for free and 1 for blocked. Moves cost one. OPEN and CLOSED use zero-based (row,column).
 Use standard libraries only. Include a small sample input and the exact expected console output for that input.
+
+## Running your own case
+
+Enter six rows of six symbols. Use exactly one S and G, 0 for free and 1 for blocked. Moves cost one. OPEN and CLOSED use zero-based (row,column).
+
+[Sample input](input.txt) · [Sample output](output.txt) · [Alternate input](input-alternate.txt) · [Alternate output](output-alternate.txt)
