@@ -1,3 +1,5 @@
+// PS 22  ·  N-Queens
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -5,14 +7,24 @@
 int choice[64], variables;
 // Backtracking: try a domain value for this variable, check constraints, then recurse.
 int search(int k) {
-    if (k == variables) return 1;
+    if(k==variables){
+        return 1;
+    }
     // Compare the candidate queen with every queen in earlier rows.
-    for (int value = 0; value < variables; value++) {
-        int ok = 1;
-        for (int j = 0; j < k; j++) if (choice[j] == value || abs(choice[j] - value) == k - j) ok = 0;
-        if (!ok) continue;
-        choice[k] = value;
-        if (search(k + 1)) return 1;
+    for(int value=0;value < variables;value++){
+        int ok=1;
+        for(int j=0;j < k;j++){
+            if(choice[j]==value || abs(choice[j] - value)==k - j){
+                ok=0;
+            }
+        }
+        if(!ok){
+            continue;
+        }
+        choice[k]=value;
+        if(search(k + 1)){
+            return 1;
+        }
     }
     return 0;
 }
@@ -23,13 +35,21 @@ static int invalidInput(void) {
 
 // Console input and execution for this problem.
 int main(void) {
-    if (scanf("%d", &variables) != 1) return invalidInput();
-    if (variables < 1 || variables > 16) return invalidInput();
+    if(scanf("%d", &variables)!=1){
+        return invalidInput();
+    }
+    if(variables < 1 || variables > 16){
+        return invalidInput();
+    }
     // Report the first complete feasible assignment, or report failure.
-    if (!search(0)) puts("No valid allocation");
-    else {
-        for (int i = 0; i < variables; i++) {
-            for (int j = 0; j < variables; j++) putchar(choice[i] == j ? 'Q' : '.');
+    if(!search(0)){
+        puts("No valid allocation");
+    }
+    else{
+        for(int i=0;i < variables;i++){
+            for(int j=0;j < variables;j++){
+                putchar(choice[i]==j ? 'Q' : '.');
+            }
             puts("");
         }
     }
