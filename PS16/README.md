@@ -24,3 +24,9 @@ Ensure minimum staffing requirements are satisfied.
 Generate a valid shift schedule.
 Use these input and modeling conventions: Enter employee count, three minimum staffing counts, then one mask per employee. Morning=1, afternoon=2, night=4. Add allowed values (7 allows all). Each employee works one shift.
 Use standard libraries only. Include a small sample input and the exact expected console output for that input.
+
+## Running your own case
+
+Enter employee count, three minimum staffing counts, then one mask per employee. Morning=1, afternoon=2, night=4. Add allowed values (7 allows all). Each employee works one shift.
+
+[Sample input](input.txt) · [Sample output](output.txt) · [Alternate input](input-alternate.txt) · [Alternate output](output-alternate.txt)
