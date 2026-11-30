@@ -26,3 +26,9 @@ Identify which algorithm finds the shortest path in terms of number of edges.
 Use the same input graph for both searches so that the results can be compared.
 Use these input and modeling conventions: Enter n m start goal, then m undirected pairs. IDs represent buildings or junctions. Count a visit when BFS dequeues or DFS enters a node. Scan neighbors in ascending order.
 Use standard libraries only. Include a small sample input and the exact expected console output for that input.
+
+## Running your own case
+
+Enter n m start goal, then m undirected pairs. IDs represent buildings or junctions. Count a visit when BFS dequeues or DFS enters a node. Scan neighbors in ascending order.
+
+[Sample input](input.txt) · [Sample output](output.txt) · [Alternate input](input-alternate.txt) · [Alternate output](output-alternate.txt)
