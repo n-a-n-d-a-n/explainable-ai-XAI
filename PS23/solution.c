@@ -1,170 +1,144 @@
-// PS 23  ·  Delivery tour
-
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
-#include <string.h>
-#define D 10
-#define LEVELS 10
 
-// Scenario input. A plain iteration count selects the reference instance.
-static int custom;
-static int coordinates[22];
-static int readValues(int values[], int count, int low, int high) {
-    for(int j=0;j < count;j++){
-        if(scanf("%d", &values[j])!=1){
-            return 0;
-        }
-        if(values[j] < low || values[j] > high){
-            return 0;
-        }
-    }
-    return 1;
-}
-static int readScenario(int *rounds) {
-    char header[128], mode[16], extra;
-    if(!fgets(header, sizeof header, stdin)){
-        return 0;
-    }
-    int tokens=sscanf(header, "%d %15s %c", rounds, mode, &extra);
-    if(tokens < 1 || *rounds < 1 || *rounds > 500 || tokens > 2){
-        return 0;
-    }
-    if(tokens==1){
-        return 1;
-    }
-    if(strcmp(mode, "custom")!=0){
-        return 0;
-    }
-    custom=1;
-    if(!readValues(coordinates, 22, -1000, 1000)){
-        return 0;
-    }
+#define N 10
+#define POP 50
+#define GEN 100
 
-    return 1;
-}
-// Fixed seed keeps the console example reproducible.
-unsigned seed=17;
-double unit(void) {
-    seed=1664525u * seed + 1013904223u;
-    return (seed >> 8) / 16777216.0;
-}
-int pick(int n) {
-    return (int)(unit() * n);
-}
-int X[]={0, 1, 4, 6, 8, 9, 8, 5, 3, 1, 2}, Y[]={0, 4, 7, 6, 7, 3, 1, 2, 1, 2, 5};
-static int coords(int i, int axis) {
-    return custom ? coordinates[2 * i + axis] : (axis ? Y[i] : X[i]);
-}
-int dist(int i, int j) {
-    return (int)round(hypot(coords(i, 0) - coords(j, 0), coords(i, 1) - coords(j, 1)));
-}
-// Evaluate one candidate against this scenario. Smaller loss is better.
-double score(const int a[], int show) {
+int x[N + 1], y[N + 1];
+int pop[POP][N], next[POP][N];
 
-    int prev=0, total=0;
-    if(show){
-        printf("Depot 0");
-    }
-    for(int j=0;j < D;j++){
-        int k=a[j] + 1;
-        total+=dist(prev, k);
-        prev=k;
-        if(show){
-            printf(" %d", k);
-        }
-    }
-    total+=dist(prev, 0);
-    if(show){
-        printf(" 0 | distance %d\n", total);
-    }
-    return total;
+void swap(int *a, int *b) {
+    int t = *a;
+    *a = *b;
+    *b = t;
 }
 
-#define POP 16
-// Maintain a population and retain the best solution across iterations.
-void evolve(int generations) {
-    int pop[POP][D], next[POP][D], best[D];
-    double record=1e100;
-    for(int a=0;a < POP;a++){
-        for(int j=0;j < D;j++){
-            pop[a][j]=j;
-        }
-        for(int j=D - 1;j > 0;j--){
-            int k=pick(j + 1), v=pop[a][j];
-            pop[a][j]=pop[a][k];
-            pop[a][k]=v;
-        }
+void copy(int dest[], int src[]) {
+    for (int i = 0; i < N; i++) {
+        dest[i] = src[i];
     }
-    puts("Initial");
-    score(pop[0], 1);
-    for(int iter=0;iter<=generations;iter++){
-        // Evaluate the current generation before selecting parents.
-        double loss[POP];
-        for(int a=0;a < POP;a++){
-            loss[a]=score(pop[a], 0);
-            if(loss[a] < record){
-                record=loss[a];
-                memcpy(best, pop[a], sizeof best);
-            }
-        }
-        if(iter==0 || iter==generations || iter % 5==0){
-            double fitness=1 / (1 + record);
-            printf("%3d %.5f ", iter, fitness);
-            int bars=(int)fmin(60, fitness * 1600);
-            for(int b=0;b < bars;b++){
-                putchar('#');
-            }
-            puts("");
-        }
-        // Keep the strongest candidate unchanged (elitism).
-        memcpy(next[0], best, sizeof best);
-        for(int a=1;a < POP;a++){
-            int p=pick(POP), q=pick(POP), r=pick(POP), s=pick(POP);
-            if(loss[q] < loss[p]){
-                p=q;
-            }
-            if(loss[s] < loss[r]){
-                r=s;
-            }
-            // Order crossover: retain a segment and fill gaps in parent order.
-            int lo=pick(D), hi=pick(D), used[D]={0};
-            if(lo > hi){
-                int tmp=lo;
-                lo=hi;
-                hi=tmp;
-            }
-            for(int j=lo;j<=hi;j++){
-                next[a][j]=pop[p][j];
-                used[pop[p][j]]=1;
-            }
-            int out=(hi + 1) % D;
-            for(int j=0;j < D;j++){
-                int z=pop[r][(hi + 1 + j) % D];
-                if(!used[z]){
-                    next[a][out]=z;
-                    out=(out + 1) % D;
-                }
-            }
-            if(unit() < .25){
-                int j=pick(D), k=pick(D), z=next[a][j];
-                next[a][j]=next[a][k];
-                next[a][k]=z;
-            }
-        }
-        memcpy(pop, next, sizeof pop);
-    }
-    puts("Best found");
-    score(best, 1);
 }
 
-// Console input and execution for this problem.
+// Manhattan distance, including return to warehouse.
+int distance(int route[]) {
+    int total = 0, prev = 0;
+
+    for (int i = 0; i < N; i++) {
+        int c = route[i];
+        total += abs(x[prev] - x[c]) + abs(y[prev] - y[c]);
+        prev = c;
+    }
+
+    return total + abs(x[prev] - x[0]) + abs(y[prev] - y[0]);
+}
+
+int selectParent(void) {
+    int a = rand() % POP, b = rand() % POP;
+    return distance(pop[a]) < distance(pop[b]) ? a : b;
+}
+
+// Order crossover preserves the customer permutation.
+void crossover(int a[], int b[], int child[]) {
+    int used[N + 1] = {0};
+    int l = rand() % N, r = rand() % N;
+
+    if (l > r) {
+        swap(&l, &r);
+    }
+
+    for (int i = l; i <= r; i++) {
+        child[i] = a[i];
+        used[a[i]] = 1;
+    }
+
+    int pos = (r + 1) % N;
+
+    for (int k = 1; k <= N; k++) {
+        int c = b[(r + k) % N];
+
+        if (!used[c]) {
+            child[pos] = c;
+            pos = (pos + 1) % N;
+        }
+    }
+}
+
 int main(void) {
-    int rounds;
-    if(!readScenario(&rounds)){
-        puts("Invalid input. Use: rounds [custom], followed by the documented scenario data.");
-        return 1;
+    srand(42);
+
+    for (int i = 0; i <= N; i++) {
+        if (scanf("%d%d", &x[i], &y[i]) != 2 ||
+            x[i] < -10000 || x[i] > 10000 ||
+            y[i] < -10000 || y[i] > 10000) {
+            return 1;
+        }
     }
-    evolve(rounds);
+
+    // Initialize random routes.
+    for (int p = 0; p < POP; p++) {
+        for (int i = 0; i < N; i++) {
+            pop[p][i] = i + 1;
+        }
+
+        for (int i = N - 1; i > 0; i--) {
+            swap(&pop[p][i], &pop[p][rand() % (i + 1)]);
+        }
+    }
+
+    int best[N], history[GEN + 1];
+    copy(best, pop[0]);
+
+    for (int g = 0; g <= GEN; g++) {
+        for (int p = 0; p < POP; p++) {
+            if (distance(pop[p]) < distance(best)) {
+                copy(best, pop[p]);
+            }
+        }
+
+        history[g] = distance(best);
+
+        if (g == GEN) {
+            break;
+        }
+
+        // Elitism, selection, crossover and mutation.
+        copy(next[0], best);
+
+        for (int p = 1; p < POP; p++) {
+            int a = selectParent(), b = selectParent();
+            crossover(pop[a], pop[b], next[p]);
+
+            if (rand() % 100 < 20) {
+                swap(&next[p][rand() % N], &next[p][rand() % N]);
+            }
+        }
+
+        for (int p = 0; p < POP; p++) {
+            copy(pop[p], next[p]);
+        }
+    }
+
+    printf("Best route: 0");
+
+    for (int i = 0; i < N; i++) {
+        printf(" -> %d", best[i]);
+    }
+
+    printf(" -> 0\nBest distance: %d\n", distance(best));
+    printf("Fitness improvement (relative to final fitness):\n");
+
+    for (int g = 0; g <= GEN; g += 20) {
+        double f = 1.0 / (1 + history[g]);
+        int bars = 20 * (1 + history[GEN]) / (1 + history[g]);
+        printf("%3d %.6f ", g, f);
+
+        for (int j = 0; j < bars; j++) {
+            printf("#");
+        }
+
+        printf("\n");
+    }
+
     return 0;
 }

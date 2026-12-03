@@ -14,7 +14,17 @@ Requirements:
 • Plot the improvement in fitness over generations.
 Expected output: Optimized delivery route and total distance.
 
-## Ollama prompt
+## C program and sample run
+
+Enter eleven integer coordinate pairs, warehouse first and customers 1–10 in order. The program evolves 50 routes over 100 generations using Manhattan distance and seed 42. Fitness is 1 / (1 + route distance). The exact route and progress bars can vary across C runtimes because rand() is implementation-dependent.
+
+[Input](input.txt) · [Verified output](output.txt)
+
+## C++ version
+
+The C++ program uses the original iteration header and rounded Euclidean distances. Its examples are in [cpp-samples](cpp-samples/).
+
+## Original C++ exercise prompt
 
 Write two complete, standalone console programs: C11 first, then C++17.
 Use a genetic algorithm to route one vehicle from a central warehouse through ten customers exactly once and back to the warehouse.
@@ -35,7 +45,7 @@ First line: iterations (1–500), optionally followed on that same line by the w
 
 Changing the iteration budget can give the same best solution after convergence. Change the scenario data to test a different instance. A fixed random seed makes identical inputs reproducible.
 
-[Sample input](input.txt) · [Sample output](output.txt) · [Alternate input](input-alternate.txt) · [Alternate output](output-alternate.txt)
+[Sample input](cpp-samples/input.txt) · [Sample output](cpp-samples/output.txt) · [Alternate input](cpp-samples/input-alternate.txt) · [Alternate output](cpp-samples/output-alternate.txt)
 
 ## Reference dataset
 

@@ -22,8 +22,9 @@ def verify(folder, temporary):
         subprocess.run([compiler, f'-std={standard}', '-pedantic-errors', '-O1',
                         str(folder / f'solution.{suffix}'), '-lm', '-o', executable],
                        check=True)
-        for sample in sorted(folder.glob('input*.txt')):
-            expected = folder / sample.name.replace('input', 'output', 1)
+        samples = folder / 'cpp-samples' if suffix == 'cpp' and (folder / 'cpp-samples').is_dir() else folder
+        for sample in sorted(samples.glob('input*.txt')):
+            expected = samples / sample.name.replace('input', 'output', 1)
             if run_case(executable, sample.read_text()) != expected.read_text():
                 raise AssertionError(f'{folder.name} {suffix}: {sample.name} output mismatch')
             checks += 1
