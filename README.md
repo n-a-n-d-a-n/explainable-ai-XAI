@@ -8,6 +8,19 @@ gcc -std=c11 solution.c -lm -o lab && ./lab < input.txt
 g++ -std=c++17 solution.cpp -o lab && ./lab < input.txt
 ```
 
+On Windows PowerShell with MinGW, run these commands from the question directory:
+
+```powershell
+gcc -std=c11 solution.c -lm -o lab-c.exe
+if ($LASTEXITCODE -eq 0) { Get-Content input.txt | .\lab-c.exe }
+g++ -std=c++17 solution.cpp -o lab-cpp.exe
+if ($LASTEXITCODE -eq 0) { Get-Content input.txt | .\lab-cpp.exe }
+```
+
+Some exercises provide separate C++ examples in `cpp-samples`. For those,
+use `cpp-samples/input.txt` with the C++ program. From the repository root,
+`python verify.py` selects the matching samples for both languages.
+
 ## Practice with different inputs
 
 Each folder includes two worked cases. Edit a copy of `input.txt` to try your own problem instance. Compare the reported route, assignment or objective with the changed data. Multiple inputs can legitimately produce the same best solution.
