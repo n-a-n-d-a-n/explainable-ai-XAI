@@ -23,6 +23,9 @@ def verify(folder, temporary):
                         str(folder / f'solution.{suffix}'), '-lm', '-o', executable],
                        check=True)
         samples = folder / 'cpp-samples' if suffix == 'cpp' and (folder / 'cpp-samples').is_dir() else folder
+        for filename in ('input.txt', 'input-alternate.txt'):
+            if not (samples / filename).is_file():
+                raise AssertionError(f'{folder.name} {suffix}: missing {filename}')
         for sample in sorted(samples.glob('input*.txt')):
             expected = samples / sample.name.replace('input', 'output', 1)
             if run_case(executable, sample.read_text()) != expected.read_text():
